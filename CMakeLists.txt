@@ -14,6 +14,8 @@ add_library(${PROJECT_NAME} SHARED
     src/hooks/ProfilePage.cpp
     src/hooks/PlayerObject.cpp
     src/hooks/GJBaseGameLayer.cpp
+    src/hooks/GJGarageLayer.cpp
+    src/hooks/PlayLayer.cpp
 )
 
 target_include_directories(${PROJECT_NAME} PRIVATE
