@@ -1,0 +1,39 @@
+{
+	"geode": "6.0.0",
+	"gd": {
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
+	},
+	"version": "v1.5.0",
+	"id": "weebify.separate_dual_icons",
+	"name": "Separate Dual Icons",
+	"developer": "Weebify",
+	"description": "Allows you to customize your 2nd player",
+	"tags": [
+		"gameplay",
+		"interface",
+		"customization"
+	],
+	"dependencies": {
+		"geode.node-ids": ">=1.23.3"
+	},
+	"resources": {
+		"sprites": [
+			"./image.png",
+			"res/*.png"
+		]
+	},
+	"links": {
+		"source": "https://github.com/Weebifying/separate-dual-icons-geode"
+	},
+	"settings": {
+		"exitDualSwitch": {
+			"type": "bool",
+			"default": false,
+			"name": "Exit Dual Switch",
+			"description": "Switch between both player's icon sets when exiting dual mode with the player that initiated the exit (example: P2 exits the dual, your player's icon set will remain on P2's configuration indefinitely, until you reverse the effects by exiting dual mode with P1)"
+		}
+	}
+}
