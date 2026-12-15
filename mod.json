@@ -1,38 +1,39 @@
 {
-	"geode": "4.9.0",
+	"geode": "5.0.0",
 	"gd": {
 		"win": "2.2091",
 		"android": "2.2091",
 		"mac": "2.2091",
 		"ios": "2.2091"
 	},
-	"version": "v1.6.0",
-	"id": "weebify.separate_dual_icons",
+	"version": "v1.0.0",
+	"id": "vibecoded.separate-dual-icons",
 	"name": "Separate Dual Icons",
-	"developer": "Weebify",
-	"description": "Allows you to customize your 2nd player",
-	"tags": [
-		"gameplay",
-		"interface",
-		"customization"
-	],
+	"developer": "vibecoded",
+	"description": "Gives each player in 2-player mode their own independently selectable icon kit.",
+	"links": {
+		"community": ""
+	},
 	"dependencies": {
-		"geode.node-ids": ">=2.0.0"
+		"geode.node-ids": ">=v1.20.0"
 	},
 	"resources": {
 		"sprites": [
 			"res/GJ_2PSwapBtn.png"
 		]
 	},
-	"links": {
-		"source": "https://github.com/Weebifying/separate-dual-icons-geode"
-	},
 	"settings": {
-		"exitDualSwitch": {
+		"enabled-p1": {
+			"name": "Separate Player 1 Icons",
+			"description": "Let player 1 use their own icon kit.",
 			"type": "bool",
-			"default": false,
-			"name": "Exit Dual Switch",
-			"description": "Switch between both player's icon sets when exiting dual mode with the player that initiated the exit (example: P2 exits the dual, your player's icon set will remain on P2's configuration indefinitely, until you reverse the effects by exiting dual mode with P1)"
+			"default": true
+		},
+		"enabled-p2": {
+			"name": "Separate Player 2 Icons",
+			"description": "Let player 2 use their own icon kit.",
+			"type": "bool",
+			"default": true
 		}
 	}
 }
