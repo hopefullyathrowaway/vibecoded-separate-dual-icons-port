@@ -16,7 +16,9 @@ class $modify(MyGarageLayer, GJGarageLayer) {
 
     static void onModify(auto& self) {
         (void)self.setHookPriority("GJGarageLayer::onSelect", Priority::Replace);
+#ifndef GEODE_IS_IOS
         (void)self.setHookPriority("GJGarageLayer::onSpecial", Priority::Replace);
+#endif
     }
 
     void on2PToggle(CCObject* sender) {
@@ -313,6 +315,7 @@ class $modify(MyGarageLayer, GJGarageLayer) {
         m_fields->player2->updateColors();
     }
 
+#ifndef GEODE_IS_IOS
     void onSpecial(CCObject* sender) {
         if (SDI_GET_VALUE(bool, "2pselected", false)) {
             SDI_SET_VALUE(bool, "deathexplode", static_cast<CCMenuItemToggler*>(sender)->isOn());
@@ -320,6 +323,20 @@ class $modify(MyGarageLayer, GJGarageLayer) {
             GJGarageLayer::onSpecial(sender);
         }
     }
+#endif
+
+#ifdef GEODE_IS_IOS
+    // iOS has no bindings address for GJGarageLayer::onSpecial, so instead of hooking it
+    // we point the death-explode toggler at this function in setupPage().
+    void onSpecialSDI(CCObject* sender) {
+        bool isOn = static_cast<CCMenuItemToggler*>(sender)->isOn();
+        if (SDI_GET_VALUE(bool, "2pselected", false)) {
+            SDI_SET_VALUE(bool, "deathexplode", isOn);
+        } else {
+            GameManager::get()->setGameVariable("0153", isOn);
+        }
+    }
+#endif
 
     bool init() {
         SDI_SET_VALUE(bool, "2pselected", false);
@@ -508,6 +525,16 @@ class $modify(MyGarageLayer, GJGarageLayer) {
 
     void setupPage(int p1, IconType p2) {
         GJGarageLayer::setupPage(p1, p2);
+
+#ifdef GEODE_IS_IOS
+        if (m_iconType == IconType::DeathEffect) {
+            if (auto iconMenu = m_iconSelection->getChildByType<CCMenu>(0)) {
+                if (auto toggler = iconMenu->getChildByType<CCMenuItemToggler>(0)) {
+                    toggler->setTarget(this, menu_selector(MyGarageLayer::onSpecialSDI));
+                }
+            }
+        }
+#endif
 
         auto winSize = CCDirector::get()->getWinSize();
         auto menu = static_cast<CCNode*>(m_iconSelection->m_pages->objectAtIndex(0))->getChildByType<CCMenu>(0);
