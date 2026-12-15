@@ -1,9 +1,11 @@
 # Todos:
 - dunno
+- i guess compat with custom gamemode colors
+- or chroma icons
 
 # Separate Dual Icons
 
-This is where AI makes a mod.
+This is where she makes a mod.
 
 Allows you to customize your 2nd player
 
@@ -14,4 +16,3 @@ Allows you to customize your 2nd player
 - [Erymanthus](https://github.com/RayDeeUx), for testing this mod on MacOS
 - [Jasmine](https://www.hiimjasmine00.com/), for the iOS support
 - [CatXus](https://redcatx.us.eu.org/), for testing this mod on Android
-- ChatGPT Luna

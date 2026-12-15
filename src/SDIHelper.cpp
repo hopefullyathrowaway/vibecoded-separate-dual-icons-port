@@ -1,4 +1,5 @@
 #include "SDIHelper.hpp"
+#include <fmt/format.h>
 
 SDIHelper* SDIHelper::get() {
     static SDIHelper instance;
@@ -18,14 +19,11 @@ void SDIHelper::loadDeathTextures(int id) {
     auto GM = GameManager::get();
     if (id < 1) id = 1;
 
-    if (id != GM->m_loadedDeathEffect && id > 1) {
-        CCTextureCache::sharedTextureCache()->addImage(
-            CCString::createWithFormat("PlayerExplosion_%02d.png", id-1)->getCString(),
-            false
-        );
-        CCSpriteFrameCache::sharedSpriteFrameCache()->addSpriteFramesWithFile(
-            CCString::createWithFormat("PlayerExplosion_%02d.plist", id-1)->getCString()
-        );
+    if (id != GM->getLoadedDeathEffect() && id > 1) {
+        auto png = fmt::format("PlayerExplosion_{:02d}.png", id - 1);
+        auto plist = fmt::format("PlayerExplosion_{:02d}.plist", id - 1);
+        CCTextureCache::sharedTextureCache()->addImage(png.c_str(), false);
+        CCSpriteFrameCache::sharedSpriteFrameCache()->addSpriteFramesWithFile(plist.c_str());
     }
 }
 
@@ -33,10 +31,9 @@ void SDIHelper::unloadDeathTextures(int id) {
     auto GM = GameManager::get();
     if (id < 1) id = 1;
 
-    if (id != GM->m_loadedDeathEffect && id > 1) {
-        CCTextureCache::sharedTextureCache()->removeTextureForKey(
-            CCString::createWithFormat("PlayerExplosion_%02d.png", id-1)->getCString()
-        );
+    if (id != GM->getLoadedDeathEffect() && id > 1) {
+        auto png = fmt::format("PlayerExplosion_{:02d}.png", id - 1);
+        CCTextureCache::sharedTextureCache()->removeTextureForKey(png.c_str());
     }
 }
 
@@ -114,9 +111,10 @@ void SDIHelper::setupNormalStreak(PlayerObject* player, bool isP2) {
             player->m_alwaysShowStreak = true;
             break;
     }
-    
+
     player->m_playerStreak = this->getTrail(isP2);
-    player->m_regularTrail->initWithFade(streakFade, 5.0, streakStroke, ccc3(255, 255, 255), CCString::createWithFormat("streak_%02d_001.png", this->getTrail(isP2))->getCString());
+    auto trailName = fmt::format("streak_{:02d}_001.png", this->getTrail(isP2));
+    player->m_regularTrail->initWithFade(streakFade, 5.0, streakStroke, ccc3(255, 255, 255), trailName.c_str());
     if (this->getTrail(isP2) == 6) {
         player->m_regularTrail->enableRepeatMode(0.1);
     }
@@ -126,7 +124,7 @@ void SDIHelper::setupNormalStreak(PlayerObject* player, bool isP2) {
         player->m_regularTrail->tintWithColor(player->getSecondColor());
     }
     if (!player->m_alwaysShowStreak) {
-        player->m_regularTrail->stopStroke();        
+        player->m_regularTrail->stopStroke();
     }
 }
 
@@ -167,27 +165,22 @@ void SDIHelper::setupShipFire(PlayerObject* player, bool isP2) {
             p->setTexture(texture2d);
             player->m_shipStreak = p;
         }
-        // player->m_shipStreak = CCMotionStreak::create(streakFade, 5.0, streakStroke, ccc3(255, 255, 255), texture2d);
-        // player->m_shipStreak->m_fMaxSeg = 50.0;
-        // player->m_shipStreak->m_bDontOpacityFade = true;
-        // player->m_shipStreak->setBlendFunc({GL_SRC_ALPHA, GL_ONE});
     } else {
         player->m_shipStreak = nullptr;
     }
 }
 
 const char* SDIHelper::getFrameForStreak(int shipFire, float delta) {
-    // robby toppy global func :/
     int spritesCount;
     float timeStep;
     if (shipFire == 4) {
-        timeStep = 5.0/12;
+        timeStep = 5.0 / 12;
     } else if (shipFire == 5) {
         timeStep = 0.05;
     } else if (shipFire == 6) {
-        timeStep = 5.0/12;
+        timeStep = 5.0 / 12;
     } else {
-        timeStep = 3.0/96;
+        timeStep = 3.0 / 96;
     }
 
     if (shipFire == 2) {
@@ -205,7 +198,9 @@ const char* SDIHelper::getFrameForStreak(int shipFire, float delta) {
     int step = (int)floorf(delta / timeStep);
     int spriteStep = step % spritesCount + 1;
 
-    return CCString::createWithFormat("shipfire%02d_%03d.png", shipFire, spriteStep)->getCString(); // org actually uses fmt but i cba
+    static std::string buf;
+    buf = fmt::format("shipfire{:02d}_{:03d}.png", shipFire, spriteStep);
+    return buf.c_str();
 }
 
 int SDIHelper::getCube(bool isP2) {
@@ -307,7 +302,6 @@ bool SDIHelper::getGlow(bool isP2) {
 int SDIHelper::getGlowColor(bool isP2) {
     if (m_isP2Main != isP2) {
         int64_t colorglow = SDI_GET_VALUE(int64_t, "colorglow", 0);
-        // vanilla behavior when glow color is -1
         if (colorglow == -1) {
             return SDI_GET_VALUE(int64_t, "color2", 0);
         }
