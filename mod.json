@@ -1,5 +1,5 @@
 {
-	"geode": "6.0.0",
+	"geode": "6.1.0",
 	"gd": {
 		"win": "2.2091",
 		"android": "2.2091",
@@ -15,7 +15,7 @@
 		"community": ""
 	},
 	"dependencies": {
-		"geode.node-ids": ">=v2.0.0"
+		"geode.node-ids": ">=v1.25.1"
 	},
 	"resources": {
 		"sprites": [
