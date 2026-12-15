@@ -182,7 +182,7 @@ class $modify(MyProfilePage, ProfilePage) {
         SDI_SET_VALUE(bool, "2pselected", false);
         auto GM = GameManager::get();
 
-        bool ownProfile = m_ownProfile;
+        bool ownProfile = p0 && p0->m_accountID == GJAccountManager::get()->m_accountID;
 
         if (ownProfile) {
             if (auto menu = m_mainLayer->getChildByID("player-menu")) {
