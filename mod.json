@@ -1,5 +1,5 @@
 {
-	"geode": "6.1.0",
+	"geode": "6.0.0",
 	"gd": {
 		"win": "2.2091",
 		"android": "2.2091",
@@ -15,7 +15,7 @@
 		"community": ""
 	},
 	"dependencies": {
-		"geode.node-ids": ">=v1.25.1"
+		"geode.node-ids": ">=v2.0.0"
 	},
 	"resources": {
 		"sprites": [
@@ -37,9 +37,9 @@
 		},
 		"exitDualSwitch": {
 			"name": "Exit Dual Switch",
-			"description": "Swaps the two players' icon kits when leaving dual mode, so the player you end up controlling keeps the matching icons.",
+			"description": "When leaving dual mode, swaps the two players' icon kits so the player that stays keeps the matching icons. Off by default. Custom icons from More Icons do not follow the swap.",
 			"type": "bool",
-			"default": true
+			"default": false
 		}
 	}
 }
