@@ -1,0 +1,45 @@
+{
+	"geode": "6.0.0",
+	"gd": {
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
+	},
+	"version": "v1.6.0",
+	"id": "vibecoded.separate-dual-icons",
+	"name": "Separate Dual Icons",
+	"developer": "vibecoded",
+	"description": "Gives each player in 2-player mode their own independently selectable icon kit.",
+	"links": {
+		"community": ""
+	},
+	"dependencies": {
+		"geode.node-ids": ">=v2.0.0"
+	},
+	"resources": {
+		"sprites": [
+			"res/GJ_2PSwapBtn.png"
+		]
+	},
+	"settings": {
+		"enabled-p1": {
+			"name": "Separate Player 1 Icons",
+			"description": "Let player 1 use their own icon kit.",
+			"type": "bool",
+			"default": true
+		},
+		"enabled-p2": {
+			"name": "Separate Player 2 Icons",
+			"description": "Let player 2 use their own icon kit.",
+			"type": "bool",
+			"default": true
+		},
+		"exitDualSwitch": {
+			"name": "Exit Dual Switch",
+			"description": "Swaps the two players' icon kits when leaving dual mode, so the player you end up controlling keeps the matching icons.",
+			"type": "bool",
+			"default": true
+		}
+	}
+}
