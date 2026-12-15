@@ -14,9 +14,11 @@ jobs:
         config:
         - name: Windows
           os: windows-latest
+          target: Win64
 
         - name: macOS
           os: macos-latest
+          target: MacOS
 
         - name: iOS
           os: macos-latest
@@ -40,7 +42,6 @@ jobs:
         uses: geode-sdk/build-geode-mod@main
         with:
           build-config: RelWithDebInfo
-          export-pdb: true
           combine: true
           target: ${{ matrix.config.target }}
 
