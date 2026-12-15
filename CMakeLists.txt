@@ -3,7 +3,7 @@ set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_VISIBILITY_PRESET hidden)
 
-project(SeparateDualIcons VERSION 1.5.0)
+project(SeparateDualIcons VERSION 1.6.0)
 
 file(GLOB_RECURSE SOURCES
 	src/*.cpp

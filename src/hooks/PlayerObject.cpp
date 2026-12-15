@@ -18,7 +18,7 @@ class $modify(MyPlayerObject, PlayerObject) {
         if (!PlayerObject::isVanillaPlayer()) return PlayerObject::setupStreak();
         auto GM = GameManager::get();
         auto SDI = SDIHelper::get();
-    
+
         int orgStreak = GM->getPlayerStreak();
         int orgShipFire = GM->getPlayerShipFire();
         GM->m_playerStreak = SDI->getTrail(this->isPlayer2SDI());
@@ -29,7 +29,7 @@ class $modify(MyPlayerObject, PlayerObject) {
         GM->m_playerStreak = orgStreak;
         GM->m_playerShipFire = orgShipFire;
 
-        if (SDI->m_isP2Main != this->isPlayer2SDI()) { // just this->isPlayer2SDI() works but for the sake of consistency
+        if (SDI->m_isP2Main != this->isPlayer2SDI()) {
             SDI->m_p2ShipFire = this->m_shipStreak;
         } else {
             SDI->m_p1ShipFire = this->m_shipStreak;
@@ -40,12 +40,12 @@ class $modify(MyPlayerObject, PlayerObject) {
         if (!PlayerObject::isVanillaPlayer()) return PlayerObject::playDeathEffect();
         auto GM = GameManager::get();
         auto SDI = SDIHelper::get();
-        
+
         int orgDeathEffect = GM->getPlayerDeathEffect();
         bool orgDeathExplode = GM->getGameVariable("0153");
         GM->m_playerDeathEffect = SDI->getDeathEffect(this->isPlayer2SDI());
         GM->setGameVariable("0153", SDI->getDeathExplode(this->isPlayer2SDI()));
-        
+
         PlayerObject::playDeathEffect();
 
         GM->m_playerDeathEffect = orgDeathEffect;
@@ -119,13 +119,12 @@ class $modify(MyPlayerObject, PlayerObject) {
         int target = RESOLVE_VALUE(this->m_robotSprite->m_iconRequestID, SDIHelper::get()->getRobot(false), SDIHelper::get()->getRobot(true));
         if (this->m_robotSprite->m_iconRequestID != target) {
             this->createRobot(target);
-            
+
             if (this->m_ghostType == GhostType::Enabled) {
                 this->toggleGhostEffect(GhostType::Disabled);
             }
             this->toggleGhostEffect(this->m_ghostType);
-            // TODO: recreate toggleGhostEffect because this doesnt work :)))))) (fucking pain)
-            
+
             this->m_hasGlow = SDIHelper::get()->getGlow(this->isPlayer2SDI());
             this->enableCustomGlowColor(GameManager::get()->colorForIdx(SDIHelper::get()->getGlowColor(this->isPlayer2SDI())));
             this->updatePlayerGlow();

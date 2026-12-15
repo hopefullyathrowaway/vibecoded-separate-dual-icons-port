@@ -1,12 +1,12 @@
 {
-	"geode": "4.0.1",
+	"geode": "4.9.0",
 	"gd": {
-		"win": "2.2081",
-		"android": "2.2081",
-		"mac": "2.2081",
-		"ios": "2.2081"
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
 	},
-	"version": "v1.5.0",
+	"version": "v1.6.0",
 	"id": "weebify.separate_dual_icons",
 	"name": "Separate Dual Icons",
 	"developer": "Weebify",
@@ -17,7 +17,7 @@
 		"customization"
 	],
 	"dependencies": {
-		"geode.node-ids": ">=1.20.1"
+		"geode.node-ids": ">=2.0.0"
 	},
 	"resources": {
 		"sprites": [

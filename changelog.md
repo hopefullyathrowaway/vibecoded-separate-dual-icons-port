@@ -1,3 +1,5 @@
+## v1.6.0
+- Updated for GD 2.2091 / Geode v6 (Node IDs 2.0.0)
 ## v1.4.2
 - Yet another incompatibility fix for Globed, courtesy to Erymanthus!!
 ## v1.4.1

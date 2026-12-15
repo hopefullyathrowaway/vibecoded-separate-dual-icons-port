@@ -5,7 +5,7 @@ using namespace geode::prelude;
 
 class $modify(MyCharacterColorPage, CharacterColorPage) {
     struct Fields {
-        CCLabelBMFont* m_pLabel;
+        CCLabelBMFont* m_pLabel = nullptr;
     };
 
     static void onModify(auto& self) {
@@ -42,7 +42,6 @@ class $modify(MyCharacterColorPage, CharacterColorPage) {
             swing->updatePlayerFrame(SDI_GET_VALUE(int64_t, "swing", 1), IconType::Swing);
 
             // ??? i have no idea why i need to do !player2Glow
-            // honestly i might jus be stupid
             m_glowToggler->toggle(!SDI_GET_VALUE(bool, "glow", false));
 
             m_fields->m_pLabel = CCLabelBMFont::create("P2", "bigFont.fnt");
@@ -50,20 +49,19 @@ class $modify(MyCharacterColorPage, CharacterColorPage) {
             m_fields->m_pLabel->setScale(0.3f);
             m_fields->m_pLabel->setAnchorPoint({1.f, 1.f});
             m_fields->m_pLabel->setColor({0, 255, 255});
-            m_fields->m_pLabel->setID("player-label");
+            m_fields->m_pLabel->setID("player-label"_spr);
             static_cast<CCNode*>(m_cursors->objectAtIndex(0))->addChild(m_fields->m_pLabel);
             m_fields->m_pLabel->setPosition({
                 static_cast<CCNode*>(m_cursors->objectAtIndex(0))->getContentWidth() - 2.5f,
                 static_cast<CCNode*>(m_cursors->objectAtIndex(0))->getContentHeight() - 1.f
             });
-            
         } else {
             m_fields->m_pLabel = CCLabelBMFont::create("P1", "bigFont.fnt");
             m_fields->m_pLabel->retain();
             m_fields->m_pLabel->setScale(0.3f);
             m_fields->m_pLabel->setAnchorPoint({0.f, 1.f});
             m_fields->m_pLabel->setColor({255, 255, 0});
-            m_fields->m_pLabel->setID("player-label");
+            m_fields->m_pLabel->setID("player-label"_spr);
             static_cast<CCNode*>(m_cursors->objectAtIndex(0))->addChild(m_fields->m_pLabel);
             m_fields->m_pLabel->setPosition({
                 2.5f,
@@ -93,7 +91,6 @@ class $modify(MyCharacterColorPage, CharacterColorPage) {
             }
         }
     }
-
 
     void updateColorMode(int p0) {
         CharacterColorPage::updateColorMode(p0);
@@ -200,13 +197,13 @@ class $modify(MyCharacterColorPage, CharacterColorPage) {
         }
     }
 
-    
     void onExit() {
         CharacterColorPage::onExit();
 
         if (m_fields->m_pLabel) {
-            m_fields->m_pLabel->removeFromParentAndCleanup(true);
-            CC_SAFE_DELETE(m_fields->m_pLabel);
+            m_fields->m_pLabel->removeFromParent();
+            CC_SAFE_RELEASE(m_fields->m_pLabel);
+            m_fields->m_pLabel = nullptr;
         }
     }
 };

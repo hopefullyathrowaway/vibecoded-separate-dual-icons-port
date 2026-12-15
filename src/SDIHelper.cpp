@@ -336,4 +336,4 @@ $on_mod(Loaded) {
         SDI->m_incompatMod = "QOLMod";
         SDI->m_shouldWarnIncompat = true;
     }
-};
+}

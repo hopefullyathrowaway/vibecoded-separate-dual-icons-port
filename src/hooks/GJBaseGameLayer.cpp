@@ -35,7 +35,7 @@ class $modify(MyBaseGameLayer, GJBaseGameLayer) {
 
         auto GM = GameManager::get();
         auto SDI = SDIHelper::get();
-        
+
         if (p0 == m_player1) {
             if (Mod::get()->getSettingValue<bool>("exitDualSwitch") && SDI->m_shouldSwap) {
                 SDI->swapAll();
