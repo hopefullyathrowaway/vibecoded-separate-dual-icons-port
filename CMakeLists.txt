@@ -12,6 +12,8 @@ add_library(${PROJECT_NAME} SHARED
     src/SDIHelper.cpp
     src/hooks/CharacterColorPage.cpp
     src/hooks/ProfilePage.cpp
+    src/hooks/PlayerObject.cpp
+    src/hooks/GJBaseGameLayer.cpp
 )
 
 target_include_directories(${PROJECT_NAME} PRIVATE
