@@ -19,7 +19,7 @@ void SDIHelper::loadDeathTextures(int id) {
     auto GM = GameManager::get();
     if (id < 1) id = 1;
 
-    if (id != GM->getLoadedDeathEffect() && id > 1) {
+    if (id > 1) {
         auto png = fmt::format("PlayerExplosion_{:02d}.png", id - 1);
         auto plist = fmt::format("PlayerExplosion_{:02d}.plist", id - 1);
         CCTextureCache::sharedTextureCache()->addImage(png.c_str(), false);
@@ -28,13 +28,10 @@ void SDIHelper::loadDeathTextures(int id) {
 }
 
 void SDIHelper::unloadDeathTextures(int id) {
-    auto GM = GameManager::get();
-    if (id < 1) id = 1;
-
-    if (id != GM->getLoadedDeathEffect() && id > 1) {
-        auto png = fmt::format("PlayerExplosion_{:02d}.png", id - 1);
-        CCTextureCache::sharedTextureCache()->removeTextureForKey(png.c_str());
-    }
+    // Intentionally left empty: the old "is this the vanilla loaded effect?" check
+    // used a GameManager function that doesn't exist, and removing a texture the
+    // other player still uses would break its death effect. The cache keeps it loaded.
+    (void)id;
 }
 
 void SDIHelper::setPlayerInfo(PlayerObject* player, bool isP2) {
@@ -161,10 +158,9 @@ void SDIHelper::setupShipFire(PlayerObject* player, bool isP2) {
     if (this->getShipTrail(isP2) > 1) {
         CCTexture2D* texture2d = CCTextureCache::get()->addImage(this->getFrameForStreak(this->getShipTrail(isP2), 0), false);
         CCMotionStreak* p = SDI->getShipFireNode(isP2);
-        if (!p) return;
-            p->setTexture(texture2d);
-            player->m_shipStreak = p;
-        }
+        if (!p || !texture2d) return;
+        p->setTexture(texture2d);
+        player->m_shipStreak = p;
     } else {
         player->m_shipStreak = nullptr;
     }
