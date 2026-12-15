@@ -1,4 +1,4 @@
-#include "Macros.hpp"
+#include "../Macros.hpp"
 #include "../SDIHelper.hpp"
 #include <Geode/Geode.hpp>
 #include <Geode/modify/GJBaseGameLayer.hpp>
@@ -31,7 +31,7 @@ class $modify(MyBaseGameLayer, GJBaseGameLayer) {
 
     void playExitDualEffect(PlayerObject* p0) {
         GJBaseGameLayer::playExitDualEffect(p0);
-        if (p0 && !p0->isVanillaPlayer()) return;
+        if (!p0) return;
 
         auto GM = GameManager::get();
         auto SDI = SDIHelper::get();

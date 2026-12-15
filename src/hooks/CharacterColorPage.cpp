@@ -1,4 +1,4 @@
-#include "Macros.hpp"
+#include "../Macros.hpp"
 #include <Geode/Geode.hpp>
 #include <Geode/modify/CharacterColorPage.hpp>
 using namespace geode::prelude;
@@ -41,7 +41,6 @@ class $modify(MyCharacterColorPage, CharacterColorPage) {
             auto swing = static_cast<SimplePlayer*>(m_playerObjects->objectAtIndex(7));
             swing->updatePlayerFrame(SDI_GET_VALUE(int64_t, "swing", 1), IconType::Swing);
 
-            // ??? i have no idea why i need to do !player2Glow
             m_glowToggler->toggle(!SDI_GET_VALUE(bool, "glow", false));
 
             m_fields->m_pLabel = CCLabelBMFont::create("P2", "bigFont.fnt");
@@ -86,7 +85,6 @@ class $modify(MyCharacterColorPage, CharacterColorPage) {
                     ship->updatePlayerFrame(SDI_GET_VALUE(int64_t, "jetpack", 1), IconType::Jetpack);
                     break;
                 default:
-                    log::error("what???");
                     break;
             }
         }
@@ -140,7 +138,7 @@ class $modify(MyCharacterColorPage, CharacterColorPage) {
         }
 
         if (SDI_GET_VALUE(bool, "2pselected", false) && GM->isColorUnlocked(sender->getTag(), ut)) {
-            auto colorKey = "";
+            const char* colorKey = "";
             switch (m_colorMode) {
                 case 0:
                     colorKey = "color1";
@@ -189,7 +187,7 @@ class $modify(MyCharacterColorPage, CharacterColorPage) {
                 icon->setSecondColor(GM->colorForIdx(color2));
                 if (colorglow == -1)
                   icon->enableCustomGlowColor(GM->colorForIdx(color2));
-                else 
+                else
                   icon->enableCustomGlowColor(GM->colorForIdx(colorglow));
                 icon->m_hasGlowOutline = SDI_GET_VALUE(bool, "glow", false);
                 icon->updateColors();

@@ -1,4 +1,4 @@
-#include "Macros.hpp"
+#include "../Macros.hpp"
 #include <Geode/Geode.hpp>
 #include <Geode/modify/ProfilePage.hpp>
 
@@ -216,77 +216,27 @@ class $modify(MyProfilePage, ProfilePage) {
                 int glowidx = GM->getPlayerGlowColor();
                 if (glowidx == -1) glowidx = 0;
 
-                if (auto player = getPlayer(menu->getChildByID("player-icon"))) {
-                    player->updatePlayerFrame(GM->getPlayerFrame(), IconType::Cube);
-                    player->setColor(GM->colorForIdx(GM->getPlayerColor()));
-                    player->setSecondColor(GM->colorForIdx(GM->getPlayerColor2()));
-                    player->enableCustomGlowColor(GM->colorForIdx(glowidx));
-                    player->m_hasGlowOutline = GM->getPlayerGlow();
-                    player->updateColors();
-                }
+                auto updateOne = [&](const char* id, int frame, IconType type) {
+                    if (auto node = menu->getChildByID(id)) {
+                        if (auto player = getPlayer(node)) {
+                            player->updatePlayerFrame(frame, type);
+                            player->setColor(GM->colorForIdx(GM->getPlayerColor()));
+                            player->setSecondColor(GM->colorForIdx(GM->getPlayerColor2()));
+                            player->enableCustomGlowColor(GM->colorForIdx(glowidx));
+                            player->m_hasGlowOutline = GM->getPlayerGlow();
+                            player->updateColors();
+                        }
+                    }
+                };
 
-                if (auto player = getPlayer(menu->getChildByID("player-ship"))) {
-                    player->updatePlayerFrame(GM->getPlayerShip(), IconType::Ship);
-                    player->setColor(GM->colorForIdx(GM->getPlayerColor()));
-                    player->setSecondColor(GM->colorForIdx(GM->getPlayerColor2()));
-                    player->enableCustomGlowColor(GM->colorForIdx(glowidx));
-                    player->m_hasGlowOutline = GM->getPlayerGlow();
-                    player->updateColors();
-                }
-
-                if (auto player = getPlayer(menu->getChildByID("player-ball"))) {
-                    player->updatePlayerFrame(GM->getPlayerBall(), IconType::Ball);
-                    player->setColor(GM->colorForIdx(GM->getPlayerColor()));
-                    player->setSecondColor(GM->colorForIdx(GM->getPlayerColor2()));
-                    player->enableCustomGlowColor(GM->colorForIdx(glowidx));
-                    player->m_hasGlowOutline = GM->getPlayerGlow();
-                    player->updateColors();
-                }
-
-                if (auto player = getPlayer(menu->getChildByID("player-ufo"))) {
-                    player->updatePlayerFrame(GM->getPlayerBird(), IconType::Ufo);
-                    player->setColor(GM->colorForIdx(GM->getPlayerColor()));
-                    player->setSecondColor(GM->colorForIdx(GM->getPlayerColor2()));
-                    player->enableCustomGlowColor(GM->colorForIdx(glowidx));
-                    player->m_hasGlowOutline = GM->getPlayerGlow();
-                    player->updateColors();
-                }
-
-                if (auto player = getPlayer(menu->getChildByID("player-wave"))) {
-                    player->updatePlayerFrame(GM->getPlayerDart(), IconType::Wave);
-                    player->setColor(GM->colorForIdx(GM->getPlayerColor()));
-                    player->setSecondColor(GM->colorForIdx(GM->getPlayerColor2()));
-                    player->enableCustomGlowColor(GM->colorForIdx(glowidx));
-                    player->m_hasGlowOutline = GM->getPlayerGlow();
-                    player->updateColors();
-                }
-
-                if (auto player = getPlayer(menu->getChildByID("player-robot"))) {
-                    player->updatePlayerFrame(GM->getPlayerRobot(), IconType::Robot);
-                    player->setColor(GM->colorForIdx(GM->getPlayerColor()));
-                    player->setSecondColor(GM->colorForIdx(GM->getPlayerColor2()));
-                    player->enableCustomGlowColor(GM->colorForIdx(glowidx));
-                    player->m_hasGlowOutline = GM->getPlayerGlow();
-                    player->updateColors();
-                }
-
-                if (auto player = getPlayer(menu->getChildByID("player-spider"))) {
-                    player->updatePlayerFrame(GM->getPlayerSpider(), IconType::Spider);
-                    player->setColor(GM->colorForIdx(GM->getPlayerColor()));
-                    player->setSecondColor(GM->colorForIdx(GM->getPlayerColor2()));
-                    player->enableCustomGlowColor(GM->colorForIdx(glowidx));
-                    player->m_hasGlowOutline = GM->getPlayerGlow();
-                    player->updateColors();
-                }
-
-                if (auto player = getPlayer(menu->getChildByID("player-swing"))) {
-                    player->updatePlayerFrame(GM->getPlayerSwing(), IconType::Swing);
-                    player->setColor(GM->colorForIdx(GM->getPlayerColor()));
-                    player->setSecondColor(GM->colorForIdx(GM->getPlayerColor2()));
-                    player->enableCustomGlowColor(GM->colorForIdx(glowidx));
-                    player->m_hasGlowOutline = GM->getPlayerGlow();
-                    player->updateColors();
-                }
+                updateOne("player-icon", GM->getPlayerFrame(), IconType::Cube);
+                updateOne("player-ship", GM->getPlayerShip(), IconType::Ship);
+                updateOne("player-ball", GM->getPlayerBall(), IconType::Ball);
+                updateOne("player-ufo", GM->getPlayerBird(), IconType::Ufo);
+                updateOne("player-wave", GM->getPlayerDart(), IconType::Wave);
+                updateOne("player-robot", GM->getPlayerRobot(), IconType::Robot);
+                updateOne("player-spider", GM->getPlayerSpider(), IconType::Spider);
+                updateOne("player-swing", GM->getPlayerSwing(), IconType::Swing);
             }
         }
 

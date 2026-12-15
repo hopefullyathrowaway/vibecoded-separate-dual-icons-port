@@ -5,8 +5,14 @@ set(CMAKE_CXX_VISIBILITY_PRESET hidden)
 
 project(SeparateDualIcons VERSION 1.6.0)
 
-file(GLOB_RECURSE SOURCES
-	src/*.cpp
+set(SOURCES
+	src/SDIHelper.cpp
+	src/hooks/CharacterColorPage.cpp
+	src/hooks/GJBaseGameLayer.cpp
+	src/hooks/GJGarageLayer.cpp
+	src/hooks/PlayLayer.cpp
+	src/hooks/PlayerObject.cpp
+	src/hooks/ProfilePage.cpp
 )
 
 add_library(${PROJECT_NAME} SHARED ${SOURCES})
@@ -22,3 +28,5 @@ endif()
 add_subdirectory($ENV{GEODE_SDK} ${CMAKE_CURRENT_BINARY_DIR}/geode)
 
 setup_geode_mod(${PROJECT_NAME})
+
+add_geode_resource_dir("res")
