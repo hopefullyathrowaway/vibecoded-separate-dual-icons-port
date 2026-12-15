@@ -9,33 +9,6 @@ class $modify(MyProfilePage, ProfilePage) {
         bool hasLoaded = false;
     };
 
-    void toggleShip(CCObject* sender) {
-        ProfilePage::toggleShip(sender);
-
-        auto ship = static_cast<SimplePlayer*>(static_cast<CCMenuItemSprite*>(sender)->getNormalImage());
-        auto GM = GameManager::get();
-
-        if (SDI_GET_VALUE(bool, "2pselected", false)) {
-            switch (sender->getTag()) {
-                case 1:
-                    ship->updatePlayerFrame(SDI_GET_VALUE(int64_t, "ship", 1), IconType::Ship);
-                    break;
-                case 8:
-                    ship->updatePlayerFrame(SDI_GET_VALUE(int64_t, "jetpack", 1), IconType::Jetpack);
-                    break;
-            }
-        } else {
-            switch (sender->getTag()) {
-                case 1:
-                    ship->updatePlayerFrame(GM->getPlayerShip(), IconType::Ship);
-                    break;
-                case 8:
-                    ship->updatePlayerFrame(GM->getPlayerJetpack(), IconType::Jetpack);
-                    break;
-            }
-        }
-    }
-
     SimplePlayer* getPlayer(CCNode* node) {
         return findFirstChildRecursive<SimplePlayer>(node, [](auto) { return true; });
     }
@@ -209,7 +182,7 @@ class $modify(MyProfilePage, ProfilePage) {
         SDI_SET_VALUE(bool, "2pselected", false);
         auto GM = GameManager::get();
 
-        bool ownProfile = this->hasProfileBackground();
+        bool ownProfile = m_ownProfile;
 
         if (ownProfile) {
             if (auto menu = m_mainLayer->getChildByID("player-menu")) {
