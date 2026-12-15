@@ -1,0 +1,36 @@
+{
+	"geode": "5.0.0",
+	"gd": {
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
+	},
+	"version": "v1.0.0",
+	"id": "vibecoded.separate-dual-icons",
+	"name": "Separate Dual Icons",
+	"developer": "vibecoded",
+	"description": "Gives each player in 2-player mode their own independently selectable icon kit.",
+	"dependencies": {
+		"geode.node-ids": ">=v1.20.0"
+	},
+	"resources": {
+		"sprites": [
+			"res/GJ_2PSwapBtn.png"
+		]
+	},
+	"settings": {
+		"enabled-p1": {
+			"name": "Separate Player 1 Icons",
+			"description": "Let player 1 use their own icon kit.",
+			"type": "bool",
+			"default": true
+		},
+		"enabled-p2": {
+			"name": "Separate Player 2 Icons",
+			"description": "Let player 2 use their own icon kit.",
+			"type": "bool",
+			"default": true
+		}
+	}
+}
