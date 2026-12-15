@@ -161,7 +161,7 @@ void SDIHelper::setupShipFire(PlayerObject* player, bool isP2) {
     if (this->getShipTrail(isP2) > 1) {
         CCTexture2D* texture2d = CCTextureCache::get()->addImage(this->getFrameForStreak(this->getShipTrail(isP2), 0), false);
         CCMotionStreak* p = SDI->getShipFireNode(isP2);
-        if (p) {
+        if (!p) return;
             p->setTexture(texture2d);
             player->m_shipStreak = p;
         }
